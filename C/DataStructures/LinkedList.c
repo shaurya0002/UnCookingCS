@@ -120,3 +120,17 @@ struct Node* DeletePosition(struct Node *head, int pos){
     free(delNode);
     return head;
 }
+
+//Display
+void display(struct Node *head){
+    if(head == NULL){
+        printf("List is empty!\n");
+        return head;
+    }
+    struct Node *temp = head;
+    while(temp!=NULL){
+        printf("%d ", temp->data);
+        temp=temp->next;
+    }
+    printf("\n");
+}
