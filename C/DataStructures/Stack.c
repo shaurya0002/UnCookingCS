@@ -1,3 +1,4 @@
+//Array implementation of Stacks
 #include <stdio.h>
 #include <stdbool.h>
 

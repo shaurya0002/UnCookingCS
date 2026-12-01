@@ -173,7 +173,7 @@ int main(){
     int choice, value, pos, key, result;
 
     while(1){
-        printf("-----SINGLY LINKED LIST-----");
+        printf("-----SINGLY LINKED LIST-----\n");
         printf("1.Insert Beginning\n");
         printf("2.Insert End\n");
         printf("3.Insert Position\n");
