@@ -7,7 +7,7 @@ struct Node {
 };
 
 //Insertion at beginning
-struct Node* InsertBeginning(struct Node *head, int value){
+struct Node* insertBeginning(struct Node *head, int value){
     struct Node *newNode = (struct Node*)malloc(sizeof(struct Node));
     if(newNode == NULL){
         printf("Memory Allocation Failed!\n");
@@ -20,7 +20,7 @@ struct Node* InsertBeginning(struct Node *head, int value){
 }
 
 //Insertion at the end
-struct Node* InsertionEnd(struct Node *head, int value){
+struct Node* insertEnd(struct Node *head, int value){
     struct Node *newNode = (struct Node*)malloc(sizeof(struct Node));
     if(newNode == NULL){
         printf("Memory Allocation Failed!\n");
@@ -40,13 +40,13 @@ struct Node* InsertionEnd(struct Node *head, int value){
 }
 
 //Insertion at a random Position
-struct Node* InsertPosition(struct Node *head, int value, int pos){
+struct Node* insertPosition(struct Node *head, int value, int pos){
     if(pos < 1){
         printf("Invalid Position!\n");
         return head;
     }
     if(pos == 1){
-        return InsertBeginning(head, value);
+        return insertBeginning(head, value);
     }
     struct Node *temp = head;
     for(int i = 1; i < pos-1 && temp != NULL; i++){
@@ -99,16 +99,16 @@ struct Node* deleteEnd(struct Node *head){
 }
 
 //Delete from a specific position
-struct Node* DeletePosition(struct Node *head, int pos){
+struct Node* deletePosition(struct Node *head, int pos){
     if(pos < 1 ||head==NULL){
         printf("Invalid Position or empty list\n");
         return head;
     }
     if(pos == 1){
-        return DeleteBeginning(head);
+        return deleteBeginning(head);
     }
     struct Node *temp = head;
-    for(int i = 0; i < pos-1 && temp !=NULL; i++){
+    for(int i = 1; i < pos-1 && temp !=NULL; i++){
         temp=temp->next;
     }
     if(temp==NULL || temp->next==NULL){
@@ -125,7 +125,7 @@ struct Node* DeletePosition(struct Node *head, int pos){
 void display(struct Node *head){
     if(head == NULL){
         printf("List is empty!\n");
-        return head;
+        return;
     }
     struct Node *temp = head;
     while(temp!=NULL){
@@ -150,7 +150,7 @@ int search(struct Node *head, int key){
     return -1;
 }
 
-struct Node* Reverse(struct Node *head){
+struct Node* reverse(struct Node *head){
     if(head == NULL){
         printf("List is Empty!\n");
         return head;
@@ -165,4 +165,94 @@ struct Node* Reverse(struct Node *head){
         current = next;
     }
     return prev;
+}
+
+//Main Function
+int main(){
+    struct Node *head = NULL;
+    int choice, value, pos, key, result;
+
+    while(1){
+        printf("-----SINGLY LINKED LIST-----");
+        printf("1.Insert Beginning\n");
+        printf("2.Insert End\n");
+        printf("3.Insert Position\n");
+        printf("4.Delete Beginning\n");
+        printf("5.Delete End\n");
+        printf("6.Delete Position\n");
+        printf("7.Display\n");
+        printf("8.Search\n");
+        printf("9.Reverse\n");
+        printf("0.Exit\n");
+
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+
+        switch(choice){
+            case 1:
+            printf("Enter Value: ");
+            scanf("%d", &value);
+            head = insertBeginning(head, value);
+            break;
+
+            case 2:
+            printf("Enter Value: ");
+            scanf("%d", &value);
+            head = insertEnd(head, value);
+            break;
+
+            case 3:
+            printf("Enter value and position: ");
+            scanf("%d %d", &value, &pos);
+
+            head = insertPosition(head, value, pos);
+            break;
+
+            case 4:
+            head = deleteBeginning(head);
+            break;
+
+            case 5:
+            head = deleteEnd(head);
+            break;
+
+            case 6:
+            printf("Enter Position: ");
+            scanf("5d", &pos);
+            head = deletePosition(head, pos);
+            break;
+
+            case 7:
+            display(head);
+            break;
+
+            case 8:
+            printf("Enter the value to search: ");
+            scanf("%d", &key);
+
+            result = search(head, key);
+            if(result == -1){
+                printf("Value not found!\n");
+            }
+            else{
+                printf("Value found at position: %d", result);
+            }
+            break;
+
+            case 9:
+           head = reverse(head);
+           printf("List Reversed!\n");
+           break;
+
+           case 0:
+           while(head != NULL){
+            head = deleteBeginning(head);
+           }
+           printf("Program Exited.\n");
+           return 0;
+
+           default:
+           printf("Invalid Choice!\n");
+        }
+    }
 }
