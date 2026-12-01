@@ -22,9 +22,14 @@ struct Node* InsertBeginning(struct Node *head, int value){
 //Insertion at the end
 struct Node* InsertionEnd(struct Node *head, int value){
     struct Node *newNode = (struct Node*)malloc(sizeof(struct Node));
-    if(head == NULL){
+    if(newNode == NULL){
         printf("Memory Allocation Failed!\n");
         return head;
+    }
+    newNode->data=value;
+    newNode->next=NULL;
+    if(head == NULL){
+        return newNode;
     }
     struct Node *temp = head;
     while(temp->next != NULL){
