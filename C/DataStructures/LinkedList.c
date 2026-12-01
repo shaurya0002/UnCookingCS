@@ -149,3 +149,20 @@ int search(struct Node *head, int key){
     }
     return -1;
 }
+
+struct Node* Reverse(struct Node *head){
+    if(head == NULL){
+        printf("List is Empty!\n");
+        return head;
+    }
+    struct Node *prev = NULL;
+    struct Node *current = head;
+    struct Node *next = NULL;
+    while(current != NULL){
+        next = current->next;
+        current->next=prev;
+        prev = current;
+        current = next;
+    }
+    return prev;
+}
