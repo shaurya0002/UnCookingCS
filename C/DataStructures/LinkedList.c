@@ -134,3 +134,18 @@ void display(struct Node *head){
     }
     printf("\n");
 }
+
+//Searching
+int search(struct Node *head, int key){
+    struct Node *temp = head;
+    int pos = 1;
+
+    while(temp!=NULL){
+        if(temp->data==key){
+            return pos;
+        }
+        temp=temp->next;
+        pos++;
+    }
+    return -1;
+}
