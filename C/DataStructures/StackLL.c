@@ -49,9 +49,20 @@ void display(){
         return;
     }
     printf("Stack: ");
-    while(top != NULL){
-        printf("%d -> ", temp->next);
+    while(temp != NULL){
+        printf("%d -> ", temp->data);
         temp = temp->next;
     }
     printf("NULL\n");
+}
+
+int main(){
+    push(10);
+    push(20);
+    push(30);
+    display();
+    peek();
+    pop();
+    display();
+    return 0;
 }
