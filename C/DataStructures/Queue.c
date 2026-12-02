@@ -57,3 +57,13 @@ void display(){
     }
     printf("NULL\n");
 }
+
+int main(){
+    Enqueue(10);
+    Enqueue(20);
+    Enqueue(30);
+    display();
+    Dequeue();
+    display();
+    return 0;
+}
