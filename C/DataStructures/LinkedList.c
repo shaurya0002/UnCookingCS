@@ -150,6 +150,7 @@ int search(struct Node *head, int key){
     return -1;
 }
 
+//Reveral of linked list
 struct Node* reverse(struct Node *head){
     if(head == NULL){
         printf("List is Empty!\n");
