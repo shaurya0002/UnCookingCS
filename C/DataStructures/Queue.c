@@ -1,69 +1,48 @@
+//Array implementation of QUEUE
 #include <stdio.h>
-#include <stdlib.h>
+#define MAX 5
+int queue[MAX];
+int front = -1;
+int rear = -1;
 
-struct Node{
-    int data;
-    struct Node *next;
-};
-
-struct Node *front = NULL;
-struct Node *rear = NULL;
-
-//ENQUEUE FUNCTION- Inserts the element from the rear;
-void Enqueue(int value){
-    struct Node *newNode = malloc(sizeof(struct Node));
-    if(newNode==NULL){
-        printf("Memory Allocation failed!\n");
+//Insertion
+void enqueue(int value){
+    if (rear == MAX-1){
+        printf("Queue Overflow!");
         return;
     }
-    newNode->data=value;
-    newNode->next=NULL;
-    if(front==NULL){
-        front=rear=newNode;
+    if(front == -1){
+        front = 0;
     }
-    else{
-        rear->next=newNode;
-        rear=newNode;
-    }
+    rear++;
+    queue[rear]=value;
     printf("%d inserted in the queue\n", value);
 }
 
-//DEQUEUE FUNCTION-Deletes the element at the front;
-void Dequeue(){
-    if(front==NULL){
-        printf("Queue Underflow!\n");
+//Deletion
+void dequeue(){
+    if(front==-1||front>rear){
+        printf("Queue Underflow\n");
         return;
     }
-    struct Node *temp = front;
-    printf("%d is deleted from the queue!\n", front->data);
-    front = front->next;
-    if(front==NULL){
-        rear=NULL;
+    printf("%d is deleted from the queue!", queue[front]);
+    if(front==rear){
+        front = rear = -1;
     }
-    free(temp);
+    else{
+        front++;
+    }
 }
 
-//DISPLAY THE QUEUE
+//Display
 void display(){
-    if(front==NULL){
-        printf("Queue is empty!\n");
+    if(front==-1){
+        printf("Queue is empty!");
         return;
     }
-    struct Node *temp=front;
     printf("Queue: ");
-    while(temp!=NULL){
-        printf("%d -> ", temp->data);
-        temp=temp->next;
+    for(int i = front; i <= rear; i++){
+        printf("%d ", queue[i]);
     }
-    printf("NULL\n");
-}
-
-int main(){
-    Enqueue(10);
-    Enqueue(20);
-    Enqueue(30);
-    display();
-    Dequeue();
-    display();
-    return 0;
+    printf("\n");
 }
