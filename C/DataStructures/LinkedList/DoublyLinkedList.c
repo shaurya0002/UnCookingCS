@@ -134,3 +134,29 @@ void deletePosition(int pos){
     return head;
 }
 //Forward Traversal
+void forwardTraversal(){
+    struct Node *temp = head;
+    printf("Forward: ");
+    while(temp!=NULL){
+        printf("%d ", temp->data);
+        temp = temp->next;
+    }
+    printf("\n");
+}
+//Backword Traversal
+void backwardTraversal(){
+    if(head==NULL){
+        printf("List is Empty!\n");
+        return;
+    }
+    struct Node *temp = head;
+    while(temp!=NULL){
+        temp = temp->next;
+    }
+    printf("Backward: ");
+    while(temp!=NULL){
+        printf("%d ", temp->data);
+        temp=temp->prev;
+    }
+    printf("\n");
+}
