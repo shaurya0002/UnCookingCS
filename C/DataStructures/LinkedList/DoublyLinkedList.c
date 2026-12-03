@@ -76,3 +76,61 @@ void insertPosition(int value, int pos){
     temp->next=newNode;
     return head;
 }
+
+//Deletion at the beginning
+void deleteBeginning(){
+    if(head==NULL){
+        printf("List is Empty!\n");
+        return NULL;
+    }
+    struct Node *temp = head;
+    head=head->next;
+    if(head!=NULL){
+        head->prev=NULL;
+    }
+    free(temp);
+    return head;
+}
+//Deletion at the End
+void deleteEnd(){
+    if(head==NULL){
+        printf("List is Empty!\n");
+        return NULL;
+    }
+    struct Node *temp = head;
+    if(temp->next==NULL){
+        free(temp);
+        return NULL;
+    }
+    while(temp->next!=NULL){
+        temp=temp->next;
+    }
+    temp->prev->next=NULL;
+    free(temp);
+    return head;
+}
+//Deletion at Specific Position
+void deletePosition(int pos){
+    if(pos<1 || head==NULL){
+        printf("invalid Position!\n");
+        return head;
+    }
+    if(pos==1){
+        return deleteBeginning();
+    }
+    struct Node *temp = head;
+    for(int i = 1; i<pos && temp!=NULL;i++){
+        temp = temp->next;
+    }
+    if(temp==NULL){
+        printf("Invalid Position!\n");
+        return head;
+    }
+    temp->prev->next=temp->next;
+    if(temp->next!=NULL){
+        temp->next->prev=temp->prev;
+    }
+    free(temp);
+    return head;
+}
+//Forward Traversal
