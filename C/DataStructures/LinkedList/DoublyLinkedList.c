@@ -17,7 +17,7 @@ void insertBeginning(int value){
     newNode->data=value;
     newNode->next=head;
     newNode->prev=NULL;
-    if(head==NULL){
+    if(head!=NULL){
         head->prev=newNode;
     }
     head=newNode;
@@ -34,11 +34,11 @@ void insertEnd(int value){
     newNode->next=NULL;
     if(head==NULL){
         newNode->prev=NULL;
-        head==newNode;
-        return head;
+        head=newNode;
+        return;
     }
     struct Node *temp=head;
-    while(temp!=NULL){
+    while(temp->next!=NULL){
         temp=temp->next;
     }
     temp->next=newNode;
@@ -49,23 +49,23 @@ void insertEnd(int value){
 void insertPosition(int value, int pos){
     if(pos<1){
         printf("Invalid Position!\n");
-        return head;
+        return;
     }
     if(pos==1){
         return insertBeginning(value);
     }
     struct Node *temp=head;
-    for(int i=1; i, pos && temp!=NULL;i++){
+    for(int i=1; i< pos-1 && temp!=NULL;i++){
         temp=temp->next;
     }
     if(temp==NULL){
         printf("Invalid Position!\n");
-        return head;
+        return;
     }
     struct Node *newNode=malloc(sizeof(struct Node));
     if(newNode==NULL){
         printf("memory Allocation Failed!\n");
-        return head;
+        return;
     }
     newNode->data=value;
     newNode->next=temp->next;
@@ -74,14 +74,13 @@ void insertPosition(int value, int pos){
         temp->next->prev=newNode;
     }
     temp->next=newNode;
-    return head;
 }
 
 //Deletion at the beginning
 void deleteBeginning(){
     if(head==NULL){
         printf("List is Empty!\n");
-        return NULL;
+        return;
     }
     struct Node *temp = head;
     head=head->next;
@@ -89,31 +88,30 @@ void deleteBeginning(){
         head->prev=NULL;
     }
     free(temp);
-    return head;
 }
 //Deletion at the End
 void deleteEnd(){
     if(head==NULL){
         printf("List is Empty!\n");
-        return NULL;
+        return;
     }
     struct Node *temp = head;
     if(temp->next==NULL){
         free(temp);
-        return NULL;
+        head=NULL;
+        return;
     }
     while(temp->next!=NULL){
         temp=temp->next;
     }
     temp->prev->next=NULL;
     free(temp);
-    return head;
 }
 //Deletion at Specific Position
 void deletePosition(int pos){
     if(pos<1 || head==NULL){
         printf("invalid Position!\n");
-        return head;
+        return;
     }
     if(pos==1){
         return deleteBeginning();
@@ -124,14 +122,13 @@ void deletePosition(int pos){
     }
     if(temp==NULL){
         printf("Invalid Position!\n");
-        return head;
+        return;
     }
     temp->prev->next=temp->next;
     if(temp->next!=NULL){
         temp->next->prev=temp->prev;
     }
     free(temp);
-    return head;
 }
 //Forward Traversal
 void forwardTraversal(){
@@ -150,7 +147,7 @@ void backwardTraversal(){
         return;
     }
     struct Node *temp = head;
-    while(temp!=NULL){
+    while(temp->next!=NULL){
         temp = temp->next;
     }
     printf("Backward: ");
@@ -159,4 +156,19 @@ void backwardTraversal(){
         temp=temp->prev;
     }
     printf("\n");
+}
+int main(){
+    insertBeginning(20);
+    insertBeginning(10);
+    insertEnd(30);
+    insertEnd(50);
+    insertPosition(40, 4);
+    forwardTraversal();
+    backwardTraversal();
+    deleteBeginning();
+    deleteEnd();
+    deletePosition(2);
+    forwardTraversal();
+    backwardTraversal();
+    return 0;
 }
