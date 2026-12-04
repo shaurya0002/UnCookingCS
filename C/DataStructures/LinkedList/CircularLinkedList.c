@@ -50,7 +50,34 @@ void insertEnd(int value){
 
 //Insert at Position
 void insertPosition(int value, int pos){
-    
+    if(pos<1){
+        printf("Invalid Position!\n");
+        return;
+    }
+    if(pos==1){
+        insertBeginning(value);
+        return;
+    }
+    if(head==NULL){
+        printf("Invalid Position!\n");
+        return;
+    }
+    struct Node *temp = head;
+    for(int i = 1; i < pos-1 && temp->next!=head){
+        temp=temp->next;
+    }
+    if(temp->next==head && pos > 2){
+        printf("invalid Position!\n");
+        return;
+    }
+    struct Node *newNode = malloc(sizeof(struct Node));
+    if(newNode==NULL){
+        printf("Memory allocation failed!\n");
+        return;
+    }
+    newNode->data=value;
+    newNode->next=temp->next;
+    temp->next=newNode;
 }
 
 //Delete beginning
