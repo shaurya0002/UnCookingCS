@@ -63,7 +63,7 @@ void insertPosition(int value, int pos){
         return;
     }
     struct Node *temp = head;
-    for(int i = 1; i < pos-1 && temp->next!=head){
+    for(int i = 1; i < pos-1 && temp->next!=head; i++){
         temp=temp->next;
     }
     if(temp->next==head && pos > 2){
