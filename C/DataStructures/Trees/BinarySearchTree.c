@@ -126,6 +126,10 @@ int main(){
 
     int key = 60;
 
+    root=delNode(root,60);
+    printf("After Deletion: ");
+    inorder(root);
+
     if(search(root, key)){
         printf("\nElement Found!");
     }
