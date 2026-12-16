@@ -17,3 +17,12 @@ int getHeight(struct Node *root){
     }
     return root->height;
 }
+
+int getBalance(struct Node *root){
+    if(root==NULL){
+        return 0;
+    }
+    return getHeight(root->left)-getHeight(root->right);
+}
+
+struct Node createNode(int value){}
