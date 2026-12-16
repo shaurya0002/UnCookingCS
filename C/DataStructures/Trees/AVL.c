@@ -25,4 +25,15 @@ int getBalance(struct Node *root){
     return getHeight(root->left)-getHeight(root->right);
 }
 
-struct Node createNode(int value){}
+struct Node* createNode(int value){
+    struct Node *newNode = malloc(sizeof(struct Node));
+    if(newNode==NULL){
+        printf("Memory Allocation Failed!\n");
+        return;
+    }
+    newNode->data=value;
+    newNode->left=NULL;
+    newNode->right=NULL;
+    newNode->height=1;
+    return newNode;
+}
