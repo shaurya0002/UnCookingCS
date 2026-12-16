@@ -37,3 +37,12 @@ struct Node* createNode(int value){
     newNode->height=1;
     return newNode;
 }
+
+void inorder(struct Node *root){
+    if(root==NULL){
+        return;
+    }
+    inorder(root->left);
+    printf("%d ", root->data);
+    inorder(root->right);
+}
