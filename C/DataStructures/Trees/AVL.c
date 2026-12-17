@@ -213,7 +213,7 @@ int main(){
     printf("Inorder Traversal: ");
     inorder(root);
 
-    deleteAVL(root, 30);
+    root = deleteAVL(root, 30);
     printf("\nAfter Deletion: ");
     inorder(root);
     return 0;
