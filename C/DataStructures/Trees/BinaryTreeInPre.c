@@ -9,18 +9,23 @@ struct Node{
     struct Node *right;
 };
 
+int preIndex = 0;
+
 //Creation of the Node
 struct Node* createNode(int value){
     struct Node* newNode = malloc(sizeof(struct Node));
     if(newNode==NULL){
         printf("Memory Allocation Failed!\n");
-        return;
+        exit(1);
     }
     newNode->data=value;
     newNode->left=NULL;
     newNode->right=NULL;
     return newNode;
 }
+
+//Building of the tree
+struct Node* buildTree(){}
 
 //Traversals
 //InorderTraversal
@@ -50,3 +55,5 @@ void postorder(struct Node *root){
     postorder(root->right);
     printf("%d ", root->data);
 }
+
+int main(){}
