@@ -15,10 +15,11 @@ struct Node* createNode(int value){
     if (newNode==NULL){
         printf("Memory Allocation Failed!\n");
         exit(1);
-        newNode->data=value;
-        newNode->left=NULL;
-        newNode->right=NULL;
     }
+    newNode->data=value;
+    newNode->left=NULL;
+    newNode->right=NULL;
+    return newNode;
 }
 
 struct Node* buildTree(int in[], int pre[], int inStart, int inEnd){
@@ -48,8 +49,8 @@ void preOrder(struct Node *root){
         return;
     }
     printf("%d ", root->data);
-    preorder(root->left);
-    preorder(root->right);
+    preOrder(root->left);
+    preOrder(root->right);
 }
 
 void postOrder(struct Node *root){
@@ -63,8 +64,26 @@ void postOrder(struct Node *root){
 
 void inorder(struct Node *root){
     if(root==NULL){
-        inorder(root->left);
-        printf("%d ", root->data);
-        inorder(root->right);
+        return;
     }
+    inorder(root->left);
+    printf("%d ", root->data);
+    inorder(root->right);
+}
+
+int main(){
+    int in[] = {4, 2, 5, 1, 6, 3, 7};
+    int pre[] = {1, 2, 4, 5, 3, 6, 7};
+
+    int n = sizeof(in)/sizeof(in[0]);
+    struct Node *root = buildTree(in, pre, 0, n-1);
+    printf("Constructed tree is below: \n");
+    printf("Inorder: ");
+    inorder(root);
+    printf("\nPreorder: ");
+    preOrder(root);
+    printf("\nPostorder: ");
+    postOrder(root);
+
+    return 0;
 }
