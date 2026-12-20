@@ -8,52 +8,63 @@ struct Node{
     struct Node *left;
     struct Node *right;
 };
-
 int preIndex = 0;
 
-//Creation of the Node
 struct Node* createNode(int value){
-    struct Node* newNode = malloc(sizeof(struct Node));
-    if(newNode==NULL){
+    struct Node *newNode = malloc(sizeof(struct Node));
+    if (newNode==NULL){
         printf("Memory Allocation Failed!\n");
         exit(1);
+        newNode->data=value;
+        newNode->left=NULL;
+        newNode->right=NULL;
     }
-    newNode->data=value;
-    newNode->left=NULL;
-    newNode->right=NULL;
-    return newNode;
 }
 
-//Building of the tree
-struct Node* buildTree(){}
-
-//Traversals
-//InorderTraversal
-void inorder(struct Node *root){
-    if(root==NULL){
-        return 0;
+struct Node* buildTree(int in[], int pre[], int inStart, int inEnd){
+    //Base Condition
+    if (inStart > inEnd){
+        return NULL;
     }
-    inorder(root->left);
-    printf("%d ", root->data);
-    inorder(root->right);
+    //Get root from preorder
+    int value = pre[preIndex++];
+    struct Node *root = createNode(value);
+    //Find root in inorder
+    int inIndex;
+    for(inIndex = inStart; inIndex <= inEnd; inIndex++){
+        if(in[inIndex] == value){
+            break;
+        }
+    }
+    //create leftsubtree
+    root->left = buildTree(in, pre, inStart, inIndex - 1);
+    //create rightsubtree
+    root->right = buildTree(in, pre, inIndex + 1, inEnd);
+    return root;
 }
-//PreorderTraversal
-void preorder(struct Node *root){
+
+void preOrder(struct Node *root){
     if(root==NULL){
-        return 0;
+        return;
     }
     printf("%d ", root->data);
     preorder(root->left);
     preorder(root->right);
 }
-//PostOrderTraversal
-void postorder(struct Node *root){
+
+void postOrder(struct Node *root){
     if(root==NULL){
-        return 0;
+        return;
     }
-    postorder(root->left);
-    postorder(root->right);
+    postOrder(root->left);
+    postOrder(root->right);
     printf("%d ", root->data);
 }
 
-int main(){}
+void inorder(struct Node *root){
+    if(root==NULL){
+        inorder(root->left);
+        printf("%d ", root->data);
+        inorder(root->right);
+    }
+}
