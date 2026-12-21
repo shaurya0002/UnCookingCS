@@ -7,3 +7,46 @@ struct Node {
     int lthread;
     int rthread;
 };
+
+void inorder(struct Node *root){
+    if(root==NULL){
+        return;
+    }
+    struct Node *current = root;
+    //Find the leftmost Node
+    while(current->lthread==0){
+        current=current->left;
+    }  
+    //Visit Nodes
+    while(current!=NULL){
+        printf("%d ", current->data);
+        //Thread: directly visit successor
+        if(current->rthread==1){
+            current = current->right;
+        }
+        //Real child: enter right subtree
+        else{
+            current=current->right;
+            //find the leftmost node in that subtree
+            while(current!=NULL && current->lthread==0){
+                current=current->left;
+            }
+        }
+    }
+}
+
+struct Node* createNode(int value){
+    struct Node *newNode = malloc(sizeof(struct Node));
+    if(newNode==NULL){
+        printf("Memory Allocation Failed!\n");
+        exit(1);
+    }
+    newNode->data=value;
+    newNode->left=NULL;
+    newNode->right=NULL;
+    newNode->lthread=1;
+    newNode->rthread=1;
+    return newNode;
+}
+
+int main(){}
