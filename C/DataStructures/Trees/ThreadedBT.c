@@ -7,7 +7,27 @@ struct Node {
     int lthread;
     int rthread;
 };
+//Creating the node
+struct Node* createNode(int value){
+    struct Node *newNode = malloc(sizeof(struct Node));
+    if(newNode==NULL){
+        printf("Memory Allocation Failed!\n");
+        exit(1);
+    }
+    newNode->data=value;
+    newNode->left=NULL;
+    newNode->right=NULL;
+    newNode->lthread=1;
+    newNode->rthread=1;
+    return newNode;
+}
 
+//Insert a node
+struct Node* insert(struct Node *root, int value){
+    struct Node *parent = NULL;
+    struct Node *current = root;
+    //Find the current position
+}
 void inorder(struct Node *root){
     if(root==NULL){
         return;
@@ -33,20 +53,6 @@ void inorder(struct Node *root){
             }
         }
     }
-}
-
-struct Node* createNode(int value){
-    struct Node *newNode = malloc(sizeof(struct Node));
-    if(newNode==NULL){
-        printf("Memory Allocation Failed!\n");
-        exit(1);
-    }
-    newNode->data=value;
-    newNode->left=NULL;
-    newNode->right=NULL;
-    newNode->lthread=1;
-    newNode->rthread=1;
-    return newNode;
 }
 
 int main(){}
