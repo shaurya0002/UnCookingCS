@@ -19,7 +19,7 @@ void heapify(int arr[], int n, int i){
 }
 
 void buildHeap(int arr[], int n){
-    for(int i = n/2-1; i >= 0; i++){
+    for(int i = n/2-1; i >= 0; i--){
         heapify(arr, n, i);
     }
 }
@@ -32,4 +32,15 @@ void heapSort(int arr[], int n){
         arr[i] = temp;
         heapify(arr, i, 0);
     }
+}
+
+int main(){
+    int arr[] = {40, 10, 30, 50, 20};
+    int n = sizeof(arr)/sizeof(arr[0]);
+    heapSort(arr, n);
+    printf("Sorted Array: ");
+    for(int i = 0; i < n; i++){
+        printf("%d ", arr[i]);
+    }
+    return 0;
 }
