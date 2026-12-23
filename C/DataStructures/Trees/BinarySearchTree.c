@@ -31,7 +31,7 @@ struct Node* insert(struct Node *root, int value){
         return createNode(value);
     }
     if(value<root->data){
-        root->left=insert(root->left, value);
+        root->left=insert(root->left, value);   
     }
     else if(value > root->data){
         root->right=insert(root->right, value);
