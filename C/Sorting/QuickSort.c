@@ -21,7 +21,7 @@ int partition(int arr[], int low, int high){
     return i+1;
 }
 
-void quicksort(int arr, int low, int high){
+void quicksort(int arr[], int low, int high){
     if(low<high){
         int pi = partition(arr, low, high);
         quicksort(arr, low, pi-1);
@@ -39,6 +39,8 @@ int main(){
     }
     quicksort(arr, 0, n-1);
     printf("Sorted Elements: ");
-    for(int i = 0; i < n; i++){}
+    for(int i = 0; i < n; i++){
+        printf("%d ", arr[i]);
+    }
     return 0;
 }
