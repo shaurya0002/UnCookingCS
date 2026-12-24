@@ -21,9 +21,19 @@ int partition(int arr[], int low, int high){
     return i+1;
 }
 
+void quicksort(int arr, int n){
+
+}
+
 int main(){
     int arr[10], n;
     printf("Enter the size of the Array: ");
     scanf("%d", &n);
     printf("\nEnter the element in the array: ");
+    for(int i = 0; i < n; i++){
+        scanf("%d", &arr[i]);
+    }
+    printf("Sorted Elements: ");
+    quicksort(arr, n);
+    return 0;
 }
