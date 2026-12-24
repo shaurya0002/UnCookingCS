@@ -22,5 +22,8 @@ int partition(int arr[], int low, int high){
 }
 
 int main(){
-    return 0;
+    int arr[10], n;
+    printf("Enter the size of the Array: ");
+    scanf("%d", &n);
+    printf("\nEnter the element in the array: ");
 }
