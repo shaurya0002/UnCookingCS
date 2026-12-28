@@ -24,6 +24,8 @@ bool makeMove(char board[3][3], int position, char symbol){
         }
 }
 
+bool checkWinner(char board[3][3], char symbol){}
+
 int main(){
     char board[3][3] = {
         {'1', '2', '3'},
