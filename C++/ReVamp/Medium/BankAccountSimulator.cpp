@@ -8,7 +8,12 @@ struct BankAccount {
     double balance;
 };
 
+void deposit(BankAccount &account, double amount){}
+
+void withdraw(BankAccount &account, double amount){}
+
 int main(){
-    BankAccount account1 = {"Shaurya Pandey", 002, 3000};
+    BankAccount account1 = {"Shaurya Pandey", 2002, 3000};
     cout << account1.name << "\n" << account1.accountNumber << "\n" << account1.balance;
+    return 0;
 }
