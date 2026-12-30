@@ -14,6 +14,7 @@ void withdraw(BankAccount &account, double amount){}
 
 int main(){
     BankAccount account1 = {"Shaurya Pandey", 2002, 3000};
+    BankAccount account2 = {"Yashi Gupta", 2003, 7000};
     cout << account1.name << "\n" << account1.accountNumber << "\n" << account1.balance;
     return 0;
 }
