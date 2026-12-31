@@ -1,7 +1,5 @@
 #include <iostream>
 #include <string>
-#include <cctype>
-#include <cstdlib>
 using namespace std;
 
 struct BankAccount {
@@ -24,22 +22,23 @@ void withdraw(BankAccount &account, double amount){
         cout << "Invalid Amount!\n";
         return;
     }
+    if(amount > account.balance){
+        cout << "Insufficient funds!\n";
+        return;
+    }
     account.balance -= amount;
-    if(account.balance < 0){
-        cout << "You are " << account.balance << " in debt" << "\n";
-    }
-    else{
-        cout << "Updated Balance: " << account.balance << "\n";
-    }
+    cout << "Withdrawn Successfully\n";
+    cout << "Updated Balance: " << account.balance << "\n";
 }
 
 int main(){
     double amount;
-    int accountChoice;
+    int accountChoice, choice;
     BankAccount account1 = {"Shaurya Pandey", 2002, 3000};
     BankAccount account2 = {"Yashi Gupta", 2003, 7000};
     BankAccount *selectedAccount;
 
+    cout << "\n=====BANK SIMULATOR=====\n";
     cout << "1. " << account1.name << " : " << " account number: " << account1.accountNumber << " : " << " Current Balance: " << account1.balance << "\n";
     cout << "2. " << account2.name << " : " << " account number: " << account2.accountNumber << " : " << " Current Balance: " << account2.balance << "\n";
     cout << "Enter account choice: ";
@@ -54,21 +53,41 @@ int main(){
         cout << "Invalid Selection";
         return 0;
     }
+    while(true){
+        cout << "\n=====BANKING OPTIONS=====\n";
+        cout << "Account holder: " << selectedAccount->name << "\n";
+        cout << "1. Check Balance\n";
+        cout << "2. Deposit Money\n";
+        cout << "3. Withdraw Money\n";
+        cout << "4. Exit\n";
 
-    cout << "\nEnter the amount to be deposited in the account: ";
-    cin >> amount;
-    deposit(*selectedAccount, amount);
+        cout << "Enter a choice: ";
+        cin >> choice;
+        switch(choice){
+            case 1:
+            cout << "Current Balance: " << selectedAccount->balance << "\n";
+            break;
 
-    cout << "Do you want to withdraw money> Y or N? ";
-    char choice;
-    cin >> choice;
-    if(choice == 'y' || choice == 'Y'){
-        withdraw(*selectedAccount, amount);
+            case 2:
+            cout << "Enter the amount of money to be deposited: ";
+            cin >> amount;
+            deposit(*selectedAccount, amount);
+            break;
+
+            case 3:
+            cout << "Enter the amount of money to withdraw: ";
+            cin >> amount;
+            withdraw(*selectedAccount, amount);
+            break;
+
+            case 4:
+            cout << "Thankyou for using our banking system!\n";
+            return 0;
+
+            default:
+            cout << "Invalid choice!\n";
+            break;
+        }
     }
-    else{
-        return 0;
-    }
-
-    cout << account1.name << "\n" << account1.accountNumber << "\n" << account1.balance;
     return 0;
 }
